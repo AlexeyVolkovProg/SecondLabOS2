@@ -5,12 +5,10 @@ on:
 
   pull_request:
     branches:
-      - lab2
-      - main
+      - master
   push:
     branches:
-      - lab2
-      - main
+      - master
 
 jobs:
   clang-format:
