@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcached_io.a CMakeFiles/cached_io.dir/cached_io.c.o
+/usr/bin/ranlib libcached_io.a

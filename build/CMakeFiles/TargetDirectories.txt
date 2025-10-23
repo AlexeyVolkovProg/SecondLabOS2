@@ -1,0 +1,4 @@
+/mnt/c/Users/Alexey Volkov/Desktop/SecondLabOS/build/CMakeFiles/cached_io.dir
+/mnt/c/Users/Alexey Volkov/Desktop/SecondLabOS/build/CMakeFiles/benchmark_write.dir
+/mnt/c/Users/Alexey Volkov/Desktop/SecondLabOS/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Alexey Volkov/Desktop/SecondLabOS/build/CMakeFiles/rebuild_cache.dir

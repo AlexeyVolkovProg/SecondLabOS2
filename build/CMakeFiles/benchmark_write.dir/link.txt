@@ -1,0 +1,1 @@
+/usr/bin/cc  -Wall -Wextra -O2 CMakeFiles/benchmark_write.dir/benchmark_write.c.o -o benchmark_write  libcached_io.a 

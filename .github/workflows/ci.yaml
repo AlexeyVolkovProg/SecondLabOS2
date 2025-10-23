@@ -1,0 +1,77 @@
+name: CI Pipeline
+
+on:
+  workflow_dispatch:
+
+  pull_request:
+    branches:
+      - lab2
+      - main
+  push:
+    branches:
+      - lab2
+      - main
+
+jobs:
+  clang-format:
+    name: Check Code Formatting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+
+      - name: Find C/H files
+        id: find-files
+        run: |
+          echo "Searching for C/H files (excluding build)..."
+          FILES=$(find . -type f \( -name "*.c" -o -name "*.h" \) | grep -v "/build/" | grep -v "/.git/")
+
+          if [ -z "$FILES" ]; then
+            echo "No C/H files found"
+            exit 0
+          fi
+
+          echo "Found files:"
+          echo "$FILES"
+          echo ""
+
+          echo "files<<EOF" >> $GITHUB_OUTPUT
+          echo "$FILES" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Check formatting
+        run: |
+          echo "Running clang-format check (excluding build)..."
+          echo ""
+
+          FILES=$(find . -type f \( -name "*.c" -o -name "*.h" \) | grep -v "/build/" | grep -v "/.git/")
+
+          if [ -z "$FILES" ]; then
+            echo "No files to check"
+            exit 0
+          fi
+
+          echo "Checking files:"
+          echo "$FILES"
+          echo ""
+
+          if echo "$FILES" | xargs clang-format --dry-run --Werror; then
+            echo ""
+            echo "✅ All files are properly formatted!"
+          else
+            echo ""
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "❌ Formatting issues detected!"
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo ""
+            echo "To fix locally, run:"
+            echo "  find . -type f \\( -name '*.c' -o -name '*.h' \\) | grep -v '/build/' | xargs clang-format -i"
+            echo ""
+            exit 1
+          fi
+
+ 
